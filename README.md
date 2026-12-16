@@ -1,5 +1,9 @@
 # Escudo AdBlock (Chrome Manifest V3)
 
+**Download rápido (Release):** [Baixar v1.0.0 (.zip)](https://github.com/vnz1nx/escudo-adblock-chrome/releases/latest)
+
+![Preview de escudo-adblock-chrome](./docs/preview.png)
+
 Extensão bloqueadora de anúncios, pop-ups, clickbait e rastreadores construída em **Chrome Manifest V3** nativo, sem bibliotecas externas.
 
 ## O que é
@@ -40,6 +44,12 @@ Com a transição do Chrome para o **Manifest V3**, diversos bloqueadores tradic
 - `content/` — Scripts cosméticos, proteção de YouTube/YT Music e guarda contra pop-ups.
 - `popup/` — Interface de controle rápido das camadas.
 - `scripts/generate-icons.mjs` — Script utilitário de geração dos ícones PNG.
+
+## Decisões Técnicas & Aprendizados
+
+- **Bloqueio nativo em `declarativeNetRequest` (Manifest V3):** executar o bloqueio de rede em 4 rulesets JSON independentes (`ads-network`, `youtube-ads`, `native-clickbait`, `trackers`) evita overhead de JavaScript em cada requisição e respeita integralmente as restrições do Manifest V3.
+- **Separação de mundos (`world: "MAIN"` vs. isolado):** limpar metadados de anúncios no YouTube exige interceptação no contexto principal antes da inicialização do player, enquanto o bloqueio cosmético roda isolado com CSS/MutationObserver.
+- **Zero dependências externas:** extensão totalmente auditável, leve e instalável em segundos via Release `.zip` ou código-fonte.
 
 ---
 
