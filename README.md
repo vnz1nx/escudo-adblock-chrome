@@ -4,6 +4,11 @@
 
 ![Preview de escudo-adblock-chrome](./docs/preview.png)
 
+| Regras Personalizadas & Whitelist | Arquitetura Manifest V3 em 4 Camadas |
+| :---: | :---: |
+| ![Regras Personalizadas & Whitelist](./docs/preview-2.png) | ![Arquitetura Manifest V3 em 4 Camadas](./docs/preview-3.png) |
+
+
 Extensão bloqueadora de anúncios, pop-ups, clickbait e rastreadores construída em **Chrome Manifest V3** nativo, sem bibliotecas externas.
 
 ## O que é
